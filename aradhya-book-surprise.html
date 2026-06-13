@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aradhya's Secret Library</title>
+  <style>
+    :root {
+      --ink: #211719;
+      --paper: #fff5dc;
+      --cream: #f8e7c2;
+      --rose: #d14e69;
+      --ruby: #8c274a;
+      --teal: #117d79;
+      --leaf: #5d7d45;
+      --gold: #e2a943;
+      --violet: #49335f;
+      --sky: #437b96;
+      --wood: #784d35;
+      --aura: #d14e69;
+      --aura-deep: #49335f;
+      --shadow: rgba(24, 18, 20, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: #f5e1bd;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        linear-gradient(90deg, rgba(34, 34, 57, 0.1) 0 1px, transparent 1px) 0 0 / 52px 52px,
+        linear-gradient(0deg, rgba(34, 34, 57, 0.07) 0 1px, transparent 1px) 0 0 / 52px 52px,
+        radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--aura) 34%, transparent), transparent 24rem),
+        radial-gradient(circle at 84% 15%, rgba(17, 125, 121, 0.22), transparent 25rem),
+        linear-gradient(135deg, #fff2d6 0%, #eecf9e 52%, #d6b585 100%);
+      overflow-x: hidden;
+      transition: background 500ms ease;
+    }
+
+    body[data-aura="cozy"] {
+      --aura: #b8505f;
+      --aura-deep: #71304c;
+    }
+
+    body[data-aura="magic"] {
+      --aura: #7e5db7;
+      --aura-deep: #31275d;
+    }
+
+    body[data-aura="adventure"] {
+      --aura: #1b8a87;
+      --aura-deep: #234f65;
+    }
+
+    body[data-aura="heart"] {
+      --aura: #d99a35;
+      --aura-deep: #7a5430;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    #dust {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      padding: clamp(16px, 3vw, 36px);
+    }
+
+    .experience {
+      width: min(1210px, 100%);
+      min-height: calc(100vh - clamp(32px, 6vw, 72px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(310px, 0.92fr) minmax(350px, 1.08fr);
+      gap: clamp(22px, 4vw, 46px);
+      align-items: start;
+    }
+
+    .theatre {
+      position: sticky;
+      top: clamp(16px, 3vw, 36px);
+      min-height: 690px;
+      padding: clamp(18px, 3vw, 30px);
+      overflow: hidden;
+      border: 1px solid rgba(72, 48, 38, 0.24);
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(255, 244, 220, 0.1), rgba(255, 244, 220, 0.18)),
+        linear-gradient(150deg, #2c2945 0%, #49335f 42%, #9a4c4c 72%, #e3aa53 100%);
+      box-shadow: 0 24px 70px rgba(55, 35, 32, 0.22);
+      isolation: isolate;
+    }
+
+    .theatre::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 232, 184, 0.28), transparent 11rem),
+        radial-gradient(circle at 72% 62%, color-mix(in srgb, var(--aura) 28%, transparent), transparent 15rem);
+      z-index: -1;
+    }
+
+    .window {
+      position: absolute;
+      top: 28px;
+      left: clamp(18px, 4vw, 44px);
+      width: min(315px, 70%);
+      aspect-ratio: 1.2;
+      border: 10px solid rgba(255, 244, 220, 0.32);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 70% 24%, #ffedbd 0 11px, transparent 12px),
+        radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.78) 0 1px, transparent 2px),
+        radial-gradient(circle at 46% 72%, rgba(255, 255, 255, 0.62) 0 1px, transparent 2px),
+        linear-gradient(180deg, #17192f, #252846 62%, #443157);
+      box-shadow: inset 0 0 0 1px rgba(255, 244, 220, 0.36), 0 18px 42px rgba(24, 18, 20, 0.24);
+    }
+
+    .window::before,
+    .window::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 244, 220, 0.24);
+    }
+
+    .window::before {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      transform: translateX(-50%);
+    }
+
+    .window::after {
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 6px;
+      transform: translateY(-50%);
+    }
+
+    .lamp {
+      position: absolute;
+      top: 86px;
+      right: clamp(18px, 4vw, 50px);
+      width: 130px;
+      height: 250px;
+      filter: drop-shadow(0 18px 24px rgba(24, 18, 20, 0.28));
+    }
+
+    .lamp::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      width: 86px;
+      height: 68px;
+      clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+      background: linear-gradient(180deg, #ffe2a0, #d88943);
+      border: 2px solid rgba(255, 244, 220, 0.42);
+    }
+
+    .lamp::after {
+      content: "";
+      position: absolute;
+      top: 62px;
+      left: 62px;
+      width: 8px;
+      height: 160px;
+      background: #442d31;
+      box-shadow: -36px 165px 0 16px #442d31, 36px 165px 0 16px #442d31;
+    }
+
+    .lamp-glow {
+      position: absolute;
+      top: 30px;
+      right: -32px;
+      width: 300px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(255, 222, 143, 0.5), transparent 68%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .desk {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 38%;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 26%, rgba(255, 255, 255, 0.11) 54%, transparent),
+        repeating-linear-gradient(0deg, rgba(255, 244, 220, 0.04) 0 2px, transparent 2px 18px),
+        linear-gradient(180deg, #9d6340, #673b30);
+      box-shadow: inset 0 12px rgba(255, 244, 220, 0.18);
+    }
+
+    .teacup {
+      position: absolute;
+      right: clamp(28px, 5vw, 72px);
+      bottom: 86px;
+      width: 98px;
+      height: 62px;
+      border-radius: 0 0 38px 38px;
+      background: linear-gradient(180deg, #fff8e8, #e7b8a0);
+      box-shadow: inset 0 -8px rgba(120, 58, 69, 0.18), 0 14px 20px rgba(24, 18, 20, 0.22);
+    }
+
+    .teacup::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: 13px;
+      width: 36px;
+      height: 29px;
+      border: 8px solid #f3dac6;
+      border-left: 0;
+      border-radius: 0 24px 24px 0;
+    }
+
+    .teacup::after {
+      content: "";
+      position: absolute;
+      left: -12px;
+      right: -28px;
+      bottom: -11px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(41, 27, 28, 0.28);
+    }
+
+    .steam {
+      position: absolute;
+      right: clamp(58px, 7vw, 104px);
+      bottom: 158px;
+      width: 54px;
+      height: 84px;
+    }
+
+    .steam span {
+      position: absolute;
+      bottom: 0;
+      width: 13px;
+      height: 58px;
+      border-left: 2px solid rgba(255, 244, 220, 0.7);
+      border-radius: 50%;
+      animation: steam 3s ease-in-out infinite;
+    }
+
+    .steam span:nth-child(2) {
+      left: 19px;
+      animation-delay: 0.7s;
+    }
+
+    .steam span:nth-child(3) {
+      left: 38px;
+      animation-delay: 1.3s;
+    }
+
+    .aura-orbit {
+      position: absolute;
+      left: 50%;
+      bottom: 92px;
+      width: min(420px, 80%);
+      aspect-ratio: 1;
+      border: 1px solid color-mix(in srgb, var(--aura) 44%, transparent);
+      border-radius: 50%;
+      transform: translateX(-50%) rotate(0deg);
+      opacity: 0.76;
+      animation: orbit 18s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .aura-orbit::before,
+    .aura-orbit::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff4dc;
+      box-shadow: 0 0 18px var(--aura);
+    }
+
+    .aura-orbit::before {
+      top: 14%;
+      left: 12%;
+    }
+
+    .aura-orbit::after {
+      right: 6%;
+      bottom: 28%;
+    }
+
+    .constellation {
+      position: absolute;
+      left: clamp(16px, 4vw, 38px);
+      right: clamp(16px, 4vw, 38px);
+      bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      z-index: 4;
+    }
+
+    .constellation span {
+      min-height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 7px 8px;
+      border: 1px solid rgba(255, 244, 220, 0.18);
+      border-radius: 999px;
+      color: rgba(255, 248, 232, 0.94);
+      background: rgba(34, 24, 30, 0.3);
+      font: 800 0.74rem/1.15 "Segoe UI", Arial, sans-serif;
+      text-align: center;
+      backdrop-filter: blur(9px);
+    }
+
+    .magic-book {
+      position: absolute;
+      left: 50%;
+      bottom: 112px;
+      width: min(365px, 72%);
+      aspect-ratio: 0.75;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1300px;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .magic-book:focus-visible,
+    .action:focus-visible,
+    .spine:focus-visible,
+    .choice:focus-visible,
+    .wish:focus-visible,
+    .rec-card:focus-visible {
+      outline: 3px solid rgba(255, 244, 220, 0.75);
+      outline-offset: 5px;
+    }
+
+    .pages,
+    .cover {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px 22px 22px 8px;
+    }
+
+    .pages {
+      transform: translate(18px, 14px);
+      background:
+        repeating-linear-gradient(0deg, #fff5df 0 7px, #dfc79f 7px 8px),
+        linear-gradient(90deg, #b58a52 0 8px, transparent 8px);
+      box-shadow: 0 30px 42px rgba(24, 18, 20, 0.34);
+    }
+
+    .cover {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(36, 17, 30, 0.42) 0 17px, transparent 17px),
+        radial-gradient(circle at 64% 28%, rgba(255, 216, 128, 0.22), transparent 9rem),
+        linear-gradient(140deg, var(--aura-deep) 0%, var(--aura) 48%, #df8b3d 100%);
+      box-shadow: 0 28px 48px rgba(24, 18, 20, 0.34);
+      transform-origin: left center;
+      transition: transform 760ms cubic-bezier(.18,.94,.22,1), filter 760ms ease, background 500ms ease;
+    }
+
+    .magic-book.open .cover {
+      transform: rotateY(-31deg) translateX(-16px);
+      filter: brightness(1.05);
+    }
+
+    .cover-inner {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 20px;
+      color: #fff8e8;
+      text-align: center;
+      border: 2px solid rgba(255, 248, 232, 0.78);
+      border-radius: 6px 16px 16px 6px;
+      box-shadow: inset 0 0 0 8px rgba(255, 248, 232, 0.07);
+      text-shadow: 0 3px 10px rgba(31, 16, 26, 0.38);
+    }
+
+    .sigil {
+      width: 88px;
+      height: 88px;
+      position: relative;
+      border: 1px solid rgba(255, 248, 232, 0.8);
+      border-radius: 50%;
+      background: rgba(255, 248, 232, 0.1);
+    }
+
+    .sigil::before,
+    .sigil::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      width: 29px;
+      height: 44px;
+      border: 2px solid #fff8e8;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .sigil::before {
+      left: 17px;
+      border-radius: 3px 12px 12px 3px;
+      transform: skewY(8deg);
+    }
+
+    .sigil::after {
+      right: 17px;
+      border-radius: 12px 3px 3px 12px;
+      transform: skewY(-8deg);
+    }
+
+    .cover-name {
+      display: block;
+      font-size: clamp(3rem, 8vw, 5rem);
+      line-height: 0.86;
+      letter-spacing: 0;
+    }
+
+    .cover-line {
+      display: block;
+      max-width: 18ch;
+      font-size: clamp(1rem, 2.2vw, 1.22rem);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .hint {
+      position: absolute;
+      left: 50%;
+      bottom: 68px;
+      width: min(360px, 80%);
+      margin: 0;
+      padding: 10px 14px;
+      color: rgba(255, 248, 232, 0.92);
+      text-align: center;
+      font: 800 0.9rem/1.2 "Segoe UI", Arial, sans-serif;
+      background: rgba(33, 23, 25, 0.32);
+      border: 1px solid rgba(255, 248, 232, 0.2);
+      border-radius: 999px;
+      transform: translateX(-50%);
+      backdrop-filter: blur(8px);
+      z-index: 4;
+    }
+
+    .content {
+      position: relative;
+      min-height: 690px;
+      padding: clamp(24px, 4vw, 42px);
+      overflow: hidden;
+      border: 1px solid rgba(72, 48, 38, 0.2);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--aura) 10%, transparent) 0 1px, transparent 1px) 0 0 / 36px 100%,
+        linear-gradient(rgba(255, 249, 235, 0.92), rgba(255, 249, 235, 0.97));
+      box-shadow: 0 24px 70px rgba(55, 35, 32, 0.16);
+    }
+
+    .content::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 210px;
+      background: linear-gradient(0deg, color-mix(in srgb, var(--aura) 14%, transparent), transparent);
+      pointer-events: none;
+    }
+
+    .edition,
+    .label {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font: 800 0.78rem/1.2 "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 9.5ch;
+      margin: 0;
+      color: #28181b;
+      font-size: clamp(3rem, 6.5vw, 5.8rem);
+      line-height: 0.86;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 56ch;
+      min-height: 6.1em;
+      margin: 22px 0 24px;
+      color: #594238;
+      font-size: clamp(1.06rem, 2vw, 1.24rem);
+      line-height: 1.66;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .action {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #fff8e8;
+      background: linear-gradient(135deg, #0f746f, #199b91);
+      box-shadow: 0 10px 24px rgba(18, 123, 119, 0.24);
+      font: 800 0.94rem/1 "Segoe UI", Arial, sans-serif;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .action.secondary {
+      color: #2a1c1d;
+      background: linear-gradient(135deg, #f4cf77, #e6a83e);
+      box-shadow: 0 10px 24px rgba(226, 169, 67, 0.28);
+    }
+
+    .action.ghost {
+      color: #fff8e8;
+      background: linear-gradient(135deg, var(--aura-deep), var(--aura));
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--aura) 24%, transparent);
+    }
+
+    .action:hover,
+    .spine:hover,
+    .choice:hover,
+    .wish:hover,
+    .rec-card:hover {
+      transform: translateY(-2px);
+      filter: saturate(1.08);
+    }
+
+    .glyph {
+      width: 20px;
+      height: 20px;
+      position: relative;
+      display: inline-block;
+      flex: 0 0 20px;
+    }
+
+    .glyph.open::before,
+    .glyph.open::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      width: 9px;
+      height: 14px;
+      border: 2px solid currentColor;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .glyph.open::before {
+      left: 1px;
+      border-radius: 2px 6px 6px 2px;
+      transform: skewY(8deg);
+    }
+
+    .glyph.open::after {
+      right: 1px;
+      border-radius: 6px 2px 2px 6px;
+      transform: skewY(-8deg);
+    }
+
+    .glyph.star::before,
+    .glyph.spark::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      background: currentColor;
+      clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+    }
+
+    .passport {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .stamp {
+      min-height: 54px;
+      display: grid;
+      align-content: center;
+      gap: 3px;
+      padding: 10px;
+      border: 1px dashed rgba(86, 57, 47, 0.28);
+      border-radius: 8px;
+      color: #5a453c;
+      background: rgba(255, 255, 255, 0.45);
+      font: 800 0.72rem/1.15 "Segoe UI", Arial, sans-serif;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 220ms ease, background 220ms ease, border-color 220ms ease;
+    }
+
+    .stamp strong {
+      color: #2b1d1d;
+      font-size: 0.82rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .stamp.done {
+      color: #fff8e8;
+      border-color: color-mix(in srgb, var(--aura) 46%, #fff8e8);
+      background: linear-gradient(135deg, var(--aura-deep), var(--aura));
+    }
+
+    .stamp.done strong {
+      color: #fff8e8;
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+    }
+
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(42px, 1fr));
+      gap: 10px;
+      align-items: end;
+      min-height: 168px;
+      padding: 18px 16px 13px;
+      border-radius: 8px 8px 5px 5px;
+      border: 1px solid rgba(124, 78, 54, 0.22);
+      border-bottom: 12px solid var(--wood);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(255, 231, 189, 0.64)),
+        repeating-linear-gradient(90deg, rgba(124, 78, 54, 0.08) 0 1px, transparent 1px 18px);
+      box-shadow: 0 16px 28px rgba(54, 35, 28, 0.12);
+    }
+
+    .spine {
+      min-width: 0;
+      height: var(--h);
+      padding: 12px 7px;
+      border: 0;
+      border-radius: 7px 7px 4px 4px;
+      color: #fff8e8;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 10px, transparent 10px),
+        var(--c);
+      box-shadow: inset -4px 0 rgba(255, 255, 255, 0.12), 0 12px 18px rgba(34, 23, 25, 0.18);
+      cursor: pointer;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font: 800 0.74rem/1 "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0;
+      overflow: hidden;
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+
+    .spine.is-read {
+      transform: translateY(-10px);
+      box-shadow: inset -4px 0 rgba(255, 255, 255, 0.12), 0 18px 24px rgba(34, 23, 25, 0.2);
+    }
+
+    .note {
+      min-height: 112px;
+      margin-top: 16px;
+      padding: 18px 18px 18px 20px;
+      color: #46342e;
+      border-radius: 8px;
+      border-left: 6px solid var(--aura);
+      background: rgba(255, 255, 255, 0.64);
+      box-shadow: 0 14px 26px rgba(55, 35, 32, 0.09);
+      font-size: 1.06rem;
+      line-height: 1.56;
+    }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .progress span {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(73, 51, 95, 0.16);
+      overflow: hidden;
+    }
+
+    .progress span::before {
+      content: "";
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--aura), var(--gold));
+      transition: width 300ms ease;
+    }
+
+    .progress span.done::before {
+      width: 100%;
+    }
+
+    .choice-panel {
+      animation: rise 420ms ease both;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .choice {
+      min-height: 112px;
+      padding: 14px 12px;
+      border: 1px solid rgba(86, 57, 47, 0.2);
+      border-radius: 8px;
+      cursor: pointer;
+      color: #2b1d1d;
+      background:
+        radial-gradient(circle at 85% 16%, color-mix(in srgb, var(--tone) 24%, transparent), transparent 3.8rem),
+        linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34)),
+        #f5dcaa;
+      box-shadow: 0 10px 18px rgba(55, 35, 32, 0.08);
+      text-align: left;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .choice span {
+      display: block;
+    }
+
+    .choice .choice-name {
+      margin-bottom: 8px;
+      font: 900 0.96rem/1.14 "Segoe UI", Arial, sans-serif;
+    }
+
+    .choice .choice-copy {
+      color: #654f45;
+      font: 700 0.76rem/1.34 "Segoe UI", Arial, sans-serif;
+    }
+
+    .choice.selected {
+      color: #fff8e8;
+      background:
+        radial-gradient(circle at 85% 16%, rgba(255, 244, 220, 0.22), transparent 4rem),
+        linear-gradient(135deg, var(--aura-deep), var(--aura));
+      box-shadow: 0 14px 24px color-mix(in srgb, var(--aura) 28%, transparent);
+    }
+
+    .choice.selected .choice-copy {
+      color: rgba(255, 248, 232, 0.84);
+    }
+
+    .recommendation-panel {
+      display: none;
+      animation: rise 440ms ease both;
+    }
+
+    .recommendation-panel.show {
+      display: block;
+    }
+
+    .aura-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .aura-header h2,
+    .ritual h3,
+    .finale h2 {
+      margin: 0;
+      color: var(--ruby);
+      font-size: clamp(1.7rem, 4vw, 2.55rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .aura-header p,
+    .ritual p,
+    .wish-panel p,
+    .finale p {
+      margin: 8px 0 0;
+      color: #503d35;
+      line-height: 1.55;
+    }
+
+    .aura-badge {
+      min-width: 112px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #fff8e8;
+      background: linear-gradient(135deg, var(--aura-deep), var(--aura));
+      box-shadow: 0 12px 20px color-mix(in srgb, var(--aura) 24%, transparent);
+      font: 900 0.8rem/1.2 "Segoe UI", Arial, sans-serif;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rec-card {
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      min-height: 260px;
+      position: relative;
+      display: grid;
+      align-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff8e8;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 14px, transparent 14px),
+        radial-gradient(circle at 88% 14%, rgba(255, 248, 232, 0.24), transparent 4.2rem),
+        linear-gradient(145deg, var(--aura-deep), var(--aura));
+      box-shadow: 0 16px 30px rgba(55, 35, 32, 0.18);
+      cursor: pointer;
+      text-align: left;
+      transform: perspective(850px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+      overflow: hidden;
+    }
+
+    .rec-card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 248, 232, 0.38);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .rec-card.selected {
+      box-shadow: 0 18px 34px color-mix(in srgb, var(--aura) 30%, transparent);
+      filter: brightness(1.04) saturate(1.1);
+    }
+
+    .rec-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      line-height: 1.03;
+      letter-spacing: 0;
+      text-shadow: 0 2px 8px rgba(24, 18, 20, 0.28);
+    }
+
+    .rec-author,
+    .rec-mood {
+      display: block;
+      font: 800 0.75rem/1.3 "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .rec-author {
+      color: rgba(255, 248, 232, 0.85);
+    }
+
+    .rec-mood {
+      color: #fff8e8;
+      margin-top: 12px;
+    }
+
+    .rec-reason {
+      margin: 0;
+      color: rgba(255, 248, 232, 0.88);
+      font: 700 0.86rem/1.42 "Segoe UI", Arial, sans-serif;
+    }
+
+    .ritual {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 0.55fr);
+      gap: 14px;
+      margin-top: 14px;
+      padding: 18px;
+      border: 1px solid rgba(86, 57, 47, 0.18);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--aura) 12%, transparent), transparent),
+        rgba(255, 255, 255, 0.58);
+      box-shadow: 0 14px 26px rgba(55, 35, 32, 0.09);
+    }
+
+    .ritual-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #46342e;
+      font: 800 0.88rem/1.3 "Segoe UI", Arial, sans-serif;
+    }
+
+    .ritual-list li {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: rgba(255, 248, 232, 0.78);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--aura);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--aura) 18%, transparent);
+    }
+
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .wish {
+      min-height: 98px;
+      padding: 12px;
+      border: 1px solid rgba(86, 57, 47, 0.18);
+      border-radius: 8px;
+      color: #2b1d1d;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.38)),
+        #f5dcaa;
+      box-shadow: 0 10px 18px rgba(55, 35, 32, 0.08);
+      cursor: pointer;
+      text-align: left;
+      font: 800 0.86rem/1.25 "Segoe UI", Arial, sans-serif;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .wish.selected {
+      color: #fff8e8;
+      background: linear-gradient(135deg, var(--aura-deep), var(--aura));
+    }
+
+    .wish span {
+      display: block;
+      margin-top: 7px;
+      color: inherit;
+      opacity: 0.78;
+      font-size: 0.72rem;
+      line-height: 1.32;
+    }
+
+    .finale {
+      display: none;
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 8px;
+      border: 1px solid rgba(140, 39, 74, 0.2);
+      background:
+        linear-gradient(90deg, var(--gold) 0 8px, transparent 8px),
+        linear-gradient(135deg, #fffdf4, #ffe8c4);
+      box-shadow: 0 18px 34px rgba(55, 35, 32, 0.13);
+      animation: rise 460ms ease both;
+    }
+
+    .finale.show {
+      display: block;
+    }
+
+    .mini-shelf {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mini-shelf span {
+      min-height: 64px;
+      display: grid;
+      align-content: center;
+      padding: 11px;
+      border-radius: 8px;
+      color: #fff8e8;
+      background: linear-gradient(135deg, var(--aura-deep), var(--aura));
+      font: 800 0.78rem/1.28 "Segoe UI", Arial, sans-serif;
+      text-align: center;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes steam {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) translateX(0) scale(0.86);
+      }
+      45% {
+        opacity: 0.72;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-24px) translateX(12px) scale(1.1);
+      }
+    }
+
+    @keyframes orbit {
+      to {
+        transform: translateX(-50%) rotate(360deg);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .experience {
+        grid-template-columns: 1fr;
+      }
+
+      .theatre {
+        position: relative;
+        top: auto;
+        min-height: auto;
+        height: min(720px, 128vw);
+      }
+
+      .content {
+        min-height: auto;
+        padding: 24px;
+      }
+
+      h1 {
+        max-width: 11ch;
+        font-size: clamp(2.85rem, 14vw, 5.8rem);
+      }
+
+      .lead {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .choices,
+      .rec-grid,
+      .wish-grid,
+      .mini-shelf,
+      .ritual {
+        grid-template-columns: 1fr;
+      }
+
+      .aura-header {
+        grid-template-columns: 1fr;
+      }
+
+      .passport {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 14px;
+      }
+
+      .theatre {
+        height: 660px;
+      }
+
+      .window {
+        width: 220px;
+      }
+
+      .lamp {
+        width: 92px;
+        height: 200px;
+      }
+
+      .lamp::before {
+        width: 70px;
+        height: 56px;
+      }
+
+      .lamp::after {
+        left: 54px;
+        height: 124px;
+        box-shadow: -28px 130px 0 12px #442d31, 28px 130px 0 12px #442d31;
+      }
+
+      .magic-book {
+        width: min(340px, 88%);
+        bottom: 116px;
+      }
+
+      .hint {
+        bottom: 76px;
+      }
+
+      .teacup,
+      .steam {
+        display: none;
+      }
+
+      .constellation {
+        grid-template-columns: 1fr;
+      }
+
+      .constellation span {
+        min-height: 30px;
+      }
+
+      .shelf {
+        grid-template-columns: repeat(3, minmax(54px, 1fr));
+        min-height: 246px;
+      }
+
+      .action {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-aura="cozy">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <main class="page">
+    <section class="experience" aria-label="A magical library surprise for Aradhya">
+      <div class="theatre">
+        <div class="window" aria-hidden="true"></div>
+        <div class="lamp" aria-hidden="true"></div>
+        <div class="lamp-glow" aria-hidden="true"></div>
+        <div class="aura-orbit" aria-hidden="true"></div>
+        <div class="desk" aria-hidden="true"></div>
+        <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="teacup" aria-hidden="true"></div>
+
+        <button class="magic-book" id="magicBook" aria-label="Open Aradhya's secret library">
+          <span class="pages"></span>
+          <span class="cover">
+            <span class="cover-inner">
+              <span class="sigil" aria-hidden="true"></span>
+              <span class="cover-name">Aradhya</span>
+              <span class="cover-line">The Secret Library of Favorite Things</span>
+            </span>
+          </span>
+        </button>
+        <p class="hint" id="hint">Open the cover</p>
+        <div class="constellation" aria-hidden="true" id="constellation">
+          <span>Warm pages</span>
+          <span>Kind heart</span>
+          <span>Late-night magic</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <p class="edition">Bestie edition</p>
+        <h1>Aradhya's midnight library.</h1>
+        <p class="lead" id="storyText">
+          A tiny website for the girl who can disappear into a book and somehow return with more kindness, more wonder, and a little extra magic.
+        </p>
+
+        <div class="actions">
+          <button class="action" id="beginBtn"><span class="glyph open" aria-hidden="true"></span>Start the chapter</button>
+          <button class="action secondary" id="quoteBtn"><span class="glyph star" aria-hidden="true"></span>New line</button>
+          <button class="action ghost" id="oracleBtn"><span class="glyph spark" aria-hidden="true"></span>Ask the library</button>
+        </div>
+
+        <div class="passport" aria-label="Aradhya's library passport">
+          <span class="stamp" data-step="cover">Cover<strong>Opened</strong></span>
+          <span class="stamp" data-step="shelf">Shelf<strong>Found</strong></span>
+          <span class="stamp" data-step="aura">Aura<strong>Chosen</strong></span>
+          <span class="stamp" data-step="wish">Wish<strong>Saved</strong></span>
+        </div>
+
+        <div class="section">
+          <p class="label">Hidden shelf</p>
+          <div class="shelf" aria-label="Personal message books">
+            <button class="spine" style="--h: 130px; --c: #49335f;" data-note="Aradhya, your heart has the calm of a favorite chapter: familiar, beautiful, and impossible to rush.">Wonder</button>
+            <button class="spine" style="--h: 104px; --c: #117d79;" data-note="You catch tiny details like a true reader catches foreshadowing. That is your quiet superpower.">Details</button>
+            <button class="spine" style="--h: 145px; --c: #d14e69;" data-note="Every ordinary day gets a better plot when you are in it. Bestie, you are the twist people hope for.">Plot twist</button>
+            <button class="spine" style="--h: 118px; --c: #5d7d45;" data-note="May your next chapter bring soft evenings, brave dreams, and people who love you without making you ask.">Chapters</button>
+            <button class="spine" style="--h: 136px; --c: #a76132;" data-note="This whole little library has one dedication: For Aradhya, the reader with the brightest heart.">Dedication</button>
+            <button class="spine" style="--h: 110px; --c: #8c274a;" data-note="Some friendships feel handwritten. Yours feels carefully underlined, saved, and returned to often.">Forever</button>
+          </div>
+          <div class="progress" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="note" id="noteBox">Choose a book from Aradhya's hidden shelf.</div>
+        </div>
+
+        <div class="section choice-panel" id="choicePanel">
+          <p class="label">Reader aura</p>
+          <div class="choices">
+            <button class="choice" style="--tone: #b8505f;" data-aura="cozy">
+              <span class="choice-name">Cozy Classic</span>
+              <span class="choice-copy">Soft lamp light, wit, comfort, slow pages.</span>
+            </button>
+            <button class="choice" style="--tone: #7e5db7;" data-aura="magic">
+              <span class="choice-name">Moonlit Magic</span>
+              <span class="choice-copy">Dream doors, lyrical worlds, impossible wonder.</span>
+            </button>
+            <button class="choice" style="--tone: #1b8a87;" data-aura="adventure">
+              <span class="choice-name">Brave Adventure</span>
+              <span class="choice-copy">Quests, courage, danger, golden endings.</span>
+            </button>
+            <button class="choice" style="--tone: #d99a35;" data-aura="heart">
+              <span class="choice-name">Heartful Wisdom</span>
+              <span class="choice-copy">Tender stories, healing, humanity, hope.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section recommendation-panel" id="recommendationPanel" aria-live="polite">
+          <div class="aura-header">
+            <div>
+              <p class="label">Personal shelf</p>
+              <h2 id="auraTitle">Aradhya's aura shelf</h2>
+              <p id="auraDescription"></p>
+            </div>
+            <div class="aura-badge" id="auraBadge">Cozy</div>
+          </div>
+          <div class="rec-grid" id="recGrid"></div>
+          <div class="ritual">
+            <div>
+              <p class="label">Reading ritual</p>
+              <h3 id="ritualTitle">Tonight's setup</h3>
+              <p id="ritualCopy"></p>
+            </div>
+            <ul class="ritual-list" id="ritualList"></ul>
+          </div>
+        </div>
+
+        <div class="section wish-panel">
+          <p class="label">Wish capsule</p>
+          <p>Pick the tiny wish your bestie wants to tuck into Aradhya's bookmark.</p>
+          <div class="wish-grid">
+            <button class="wish" data-wish="rainy">Rainy day<span>For quiet evenings and long chapters.</span></button>
+            <button class="wish" data-wish="exam">Big day<span>For courage before anything important.</span></button>
+            <button class="wish" data-wish="birthday">Celebration<span>For days that deserve extra sparkle.</span></button>
+            <button class="wish" data-wish="always">Always<span>For ordinary days when she needs a smile.</span></button>
+          </div>
+        </div>
+
+        <div class="finale" id="finale" aria-live="polite">
+          <h2 id="finalTitle">For Aradhya</h2>
+          <p id="finalText"></p>
+          <div class="mini-shelf" id="miniShelf"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.querySelector("#dust");
+    const ctx = canvas.getContext("2d");
+    const magicBook = document.querySelector("#magicBook");
+    const hint = document.querySelector("#hint");
+    const beginBtn = document.querySelector("#beginBtn");
+    const quoteBtn = document.querySelector("#quoteBtn");
+    const oracleBtn = document.querySelector("#oracleBtn");
+    const storyText = document.querySelector("#storyText");
+    const noteBox = document.querySelector("#noteBox");
+    const recommendationPanel = document.querySelector("#recommendationPanel");
+    const auraTitle = document.querySelector("#auraTitle");
+    const auraDescription = document.querySelector("#auraDescription");
+    const auraBadge = document.querySelector("#auraBadge");
+    const recGrid = document.querySelector("#recGrid");
+    const ritualTitle = document.querySelector("#ritualTitle");
+    const ritualCopy = document.querySelector("#ritualCopy");
+    const ritualList = document.querySelector("#ritualList");
+    const constellation = document.querySelector("#constellation");
+    const finale = document.querySelector("#finale");
+    const finalTitle = document.querySelector("#finalTitle");
+    const finalText = document.querySelector("#finalText");
+    const miniShelf = document.querySelector("#miniShelf");
+    const spines = [...document.querySelectorAll(".spine")];
+    const choices = [...document.querySelectorAll(".choice")];
+    const wishes = [...document.querySelectorAll(".wish")];
+    const progressBars = [...document.querySelectorAll(".progress span")];
+    const stamps = [...document.querySelectorAll(".stamp")];
+
+    const auraData = {
+      cozy: {
+        name: "Cozy Classic",
+        badge: "Cozy",
+        theme: ["Warm pages", "Sharp wit", "Home feeling"],
+        description: "For the reader who loves comfort, clever lines, and stories that feel like sitting beside a window with something warm to drink.",
+        vibe: "a candlelit comfort reader with a heart that makes every room feel softer",
+        ritualTitle: "A soft-light reading nest",
+        ritualCopy: "Best with a blanket, a warm drink, and one promise: no one is allowed to interrupt the chapter.",
+        ritual: ["Warm tea", "Window seat", "Slow playlist"],
+        recs: [
+          {
+            title: "Pride and Prejudice",
+            author: "Jane Austen",
+            mood: "Wit and comfort",
+            reason: "For a reader who enjoys sharp conversations, romantic tension, and classic charm."
+          },
+          {
+            title: "The Secret Garden",
+            author: "Frances Hodgson Burnett",
+            mood: "Healing classic",
+            reason: "For soft hope, hidden places, and the feeling of watching a heart bloom."
+          },
+          {
+            title: "A Man Called Ove",
+            author: "Fredrik Backman",
+            mood: "Tender warmth",
+            reason: "For humor, emotion, and a story that slowly reveals how much love can hide under grumpiness."
+          }
+        ]
+      },
+      magic: {
+        name: "Moonlit Magic",
+        badge: "Magic",
+        theme: ["Secret doors", "Lyrical wonder", "Starlit pages"],
+        description: "For the reader who wants the real world to crack open and reveal something impossible, beautiful, and a little mysterious.",
+        vibe: "a moonlit magic reader who notices wonder where other people see ordinary walls",
+        ritualTitle: "A midnight wonder ritual",
+        ritualCopy: "Best with dim lights, a bookmark nearby, and the kind of silence where impossible things feel likely.",
+        ritual: ["Dim lamp", "Cinnamon cocoa", "One secret wish"],
+        recs: [
+          {
+            title: "The Night Circus",
+            author: "Erin Morgenstern",
+            mood: "Lush enchantment",
+            reason: "For a reader who loves atmospheric magic, mystery, romance, and spectacle."
+          },
+          {
+            title: "Before the Coffee Gets Cold",
+            author: "Toshikazu Kawaguchi",
+            mood: "Time-travel tenderness",
+            reason: "For a gentle magical premise wrapped around love, regret, and second chances."
+          },
+          {
+            title: "The Little Prince",
+            author: "Antoine de Saint-Exupery",
+            mood: "Tiny cosmic wisdom",
+            reason: "For dreamy pages that feel simple at first, then quietly stay with you."
+          }
+        ]
+      },
+      adventure: {
+        name: "Brave Adventure",
+        badge: "Brave",
+        theme: ["Courage", "Quest maps", "Golden endings"],
+        description: "For the reader who wants a story to carry her somewhere dangerous, beautiful, and worth fighting for.",
+        vibe: "a brave adventure reader with main-character courage and a golden-page heart",
+        ritualTitle: "A quest-before-sleep setup",
+        ritualCopy: "Best with a clear desk, a bright bookmark, and permission to say just one more chapter more than once.",
+        ritual: ["Crisp pages", "Trail mix", "Brave chapter"],
+        recs: [
+          {
+            title: "The Hobbit",
+            author: "J. R. R. Tolkien",
+            mood: "Classic quest",
+            reason: "For cozy courage, unexpected bravery, and the joy of leaving the front door for a grand adventure."
+          },
+          {
+            title: "The Book Thief",
+            author: "Markus Zusak",
+            mood: "Words and courage",
+            reason: "For an emotional story about books, bravery, and the power of language in dark times."
+          },
+          {
+            title: "The Secret Garden",
+            author: "Frances Hodgson Burnett",
+            mood: "Hidden discovery",
+            reason: "For a quieter kind of adventure: locked doors, wild gardens, and becoming new."
+          }
+        ]
+      },
+      heart: {
+        name: "Heartful Wisdom",
+        badge: "Heart",
+        theme: ["Kindness", "Second chances", "Soft bravery"],
+        description: "For the reader who loves stories that understand people deeply and leave the heart a little brighter.",
+        vibe: "a heartful wisdom reader who carries kindness like a bookmark in every chapter",
+        ritualTitle: "A heart-warmer ritual",
+        ritualCopy: "Best with quiet music, one favorite snack, and a chapter that makes the world feel less loud.",
+        ritual: ["Soft music", "Favorite snack", "Kind ending"],
+        recs: [
+          {
+            title: "A Man Called Ove",
+            author: "Fredrik Backman",
+            mood: "Humor and healing",
+            reason: "For a story that proves even guarded hearts can become someone else's safe place."
+          },
+          {
+            title: "Before the Coffee Gets Cold",
+            author: "Toshikazu Kawaguchi",
+            mood: "Gentle ache",
+            reason: "For a reader who likes emotional what-ifs, small moments, and meaningful goodbyes."
+          },
+          {
+            title: "The Little Prince",
+            author: "Antoine de Saint-Exupery",
+            mood: "Quiet wisdom",
+            reason: "For a small book with a huge heart, full of wonder, friendship, and tenderness."
+          }
+        ]
+      }
+    };
+
+    const lines = [
+      "Aradhya, you are the kind of person a book would dedicate its best sentence to.",
+      "A bestie like you is not just a character in the story. You are the reason the story feels warm.",
+      "May every shelf you love find you at exactly the right time.",
+      "You make friendship feel like a favorite page: easy to find, hard to leave, always worth returning to.",
+      "Some people enter a room. Aradhya enters like a chapter everyone suddenly wants to keep reading."
+    ];
+
+    const wishText = {
+      rainy: "On rainy days, may Aradhya always find a soft blanket, a perfect chapter, and a reason to feel peaceful.",
+      exam: "On big days, may Aradhya remember she is smarter, braver, and more loved than the nervous voice in her head.",
+      birthday: "On celebration days, may Aradhya feel chosen loudly, loved gently, and spoiled with beautiful little surprises.",
+      always: "On ordinary days, may Aradhya remember that her bestie thinks she is a whole library of wonderful things."
+    };
+
+    const readBooks = new Set();
+    let selectedAura = "cozy";
+    let selectedWish = "";
+    let selectedBook = "";
+    let particles = [];
+    let typingTimer = null;
+    let hasOpened = false;
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function sparkle(x, y, amount = 40) {
+      const colors = ["#fff4dc", "#e2a943", "#d14e69", "#117d79", "#49335f"];
+      for (let i = 0; i < amount; i += 1) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 7.4,
+          vy: (Math.random() - 0.78) * 7.2,
+          size: Math.random() * 5.5 + 2.2,
+          life: Math.random() * 44 + 46,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          spin: Math.random() * Math.PI
+        });
+      }
+    }
+
+    function type(text) {
+      clearInterval(typingTimer);
+      storyText.textContent = "";
+      let index = 0;
+      typingTimer = setInterval(() => {
+        storyText.textContent += text.charAt(index);
+        index += 1;
+        if (index >= text.length) clearInterval(typingTimer);
+      }, 14);
+    }
+
+    function markStep(step) {
+      stamps.forEach((stamp) => {
+        if (stamp.dataset.step === step) stamp.classList.add("done");
+      });
+    }
+
+    function openLibrary() {
+      hasOpened = true;
+      magicBook.classList.add("open");
+      hint.textContent = "The library is awake";
+      markStep("cover");
+      const rect = magicBook.getBoundingClientRect();
+      sparkle(rect.left + rect.width * 0.56, rect.top + rect.height * 0.46, 76);
+    }
+
+    function renderAura(auraKey) {
+      selectedAura = auraKey;
+      const aura = auraData[auraKey];
+      document.body.dataset.aura = auraKey;
+      choices.forEach((choice) => choice.classList.toggle("selected", choice.dataset.aura === auraKey));
+      constellation.innerHTML = aura.theme.map((item) => `<span>${item}</span>`).join("");
+      auraTitle.textContent = `${aura.name} shelf`;
+      auraDescription.textContent = aura.description;
+      auraBadge.textContent = aura.badge;
+      ritualTitle.textContent = aura.ritualTitle;
+      ritualCopy.textContent = aura.ritualCopy;
+      ritualList.innerHTML = aura.ritual.map((item) => `<li><span class="dot"></span>${item}</li>`).join("");
+      recGrid.innerHTML = aura.recs.map((book, index) => `
+        <button class="rec-card" data-book="${book.title}" data-index="${index}" aria-label="Choose ${book.title} by ${book.author}">
+          <span>
+            <span class="rec-author">${book.author}</span>
+            <h3 class="rec-title">${book.title}</h3>
+            <span class="rec-mood">${book.mood}</span>
+          </span>
+          <span class="rec-reason">${book.reason}</span>
+        </button>
+      `).join("");
+      recommendationPanel.classList.add("show");
+      markStep("aura");
+      type(`Aradhya's reader aura is ${aura.name}: ${aura.description}`);
+      wireRecommendationCards();
+      updateFinale();
+    }
+
+    function wireRecommendationCards() {
+      [...document.querySelectorAll(".rec-card")].forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty("--tilt-y", `${x * 7}deg`);
+          card.style.setProperty("--tilt-x", `${y * -7}deg`);
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--tilt-y", "0deg");
+          card.style.setProperty("--tilt-x", "0deg");
+        });
+
+        card.addEventListener("click", () => {
+          selectedBook = card.dataset.book;
+          document.querySelectorAll(".rec-card").forEach((item) => item.classList.remove("selected"));
+          card.classList.add("selected");
+          noteBox.textContent = `${selectedBook} has been placed on Aradhya's personal shelf.`;
+          const rect = card.getBoundingClientRect();
+          sparkle(rect.left + rect.width / 2, rect.top + 24, 38);
+          updateFinale();
+        });
+      });
+    }
+
+    function updateFinale() {
+      const aura = auraData[selectedAura];
+      if (!aura) return;
+      const bookLine = selectedBook ? `Her next shelf pick is ${selectedBook}.` : `Her shelf is waiting for one perfect next pick.`;
+      const wishLine = selectedWish ? wishText[selectedWish] : "A tiny wish is still waiting to be tucked into the bookmark.";
+      finalTitle.textContent = `For Aradhya, ${aura.name} reader`;
+      finalText.textContent = `Dear Aradhya, you are ${aura.vibe}. ${bookLine} ${wishLine} Keep reading, keep dreaming, and never forget that your bestie built this little library just to see you smile.`;
+      miniShelf.innerHTML = aura.recs.map((book) => `<span>${book.title}<br>${book.author}</span>`).join("");
+      finale.classList.add("show");
+    }
+
+    function askLibrary() {
+      if (!hasOpened) openLibrary();
+      const auraKeys = Object.keys(auraData);
+      const auraKey = auraKeys[Math.floor(Math.random() * auraKeys.length)];
+      renderAura(auraKey);
+      selectedBook = auraData[auraKey].recs[Math.floor(Math.random() * auraData[auraKey].recs.length)].title;
+      updateFinale();
+      const rect = oracleBtn.getBoundingClientRect();
+      sparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 52);
+    }
+
+    function drawDust() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter((p) => p.life > 0);
+      for (const p of particles) {
+        p.life -= 1;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.spin += 0.14;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.spin);
+        ctx.globalAlpha = Math.max(p.life / 82, 0);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.72);
+        ctx.restore();
+      }
+
+      for (let i = 0; i < 28; i += 1) {
+        const x = (Math.sin(Date.now() / 2600 + i * 2.1) * 0.5 + 0.5) * window.innerWidth;
+        const y = ((Date.now() / 55 + i * 83) % (window.innerHeight + 80)) - 40;
+        ctx.fillStyle = `rgba(255, 244, 220, ${0.08 + (i % 4) * 0.025})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.2 + (i % 3), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawDust);
+    }
+
+    magicBook.addEventListener("click", openLibrary);
+
+    beginBtn.addEventListener("click", () => {
+      if (!hasOpened) openLibrary();
+      type("The first chapter is about Aradhya: a book lover with a soft heart, sharp imagination, and the rare talent of making people feel chosen.");
+      const rect = beginBtn.getBoundingClientRect();
+      sparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+    });
+
+    quoteBtn.addEventListener("click", () => {
+      const line = lines[Math.floor(Math.random() * lines.length)];
+      type(line);
+      const rect = quoteBtn.getBoundingClientRect();
+      sparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+    });
+
+    oracleBtn.addEventListener("click", askLibrary);
+
+    spines.forEach((spine, index) => {
+      spine.addEventListener("click", () => {
+        spine.classList.add("is-read");
+        readBooks.add(index);
+        noteBox.textContent = spine.dataset.note;
+        markStep("shelf");
+        progressBars.forEach((bar, barIndex) => {
+          bar.classList.toggle("done", barIndex < readBooks.size);
+        });
+        const rect = spine.getBoundingClientRect();
+        sparkle(rect.left + rect.width / 2, rect.top + 18, 22);
+      });
+    });
+
+    choices.forEach((choice) => {
+      choice.addEventListener("click", () => {
+        if (!hasOpened) openLibrary();
+        renderAura(choice.dataset.aura);
+        const rect = choice.getBoundingClientRect();
+        sparkle(rect.left + rect.width / 2, rect.top + 18, 48);
+      });
+    });
+
+    wishes.forEach((wish) => {
+      wish.addEventListener("click", () => {
+        selectedWish = wish.dataset.wish;
+        wishes.forEach((item) => item.classList.remove("selected"));
+        wish.classList.add("selected");
+        markStep("wish");
+        updateFinale();
+        const rect = wish.getBoundingClientRect();
+        sparkle(rect.left + rect.width / 2, rect.top + 18, 36);
+      });
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    renderAura("cozy");
+    recommendationPanel.classList.remove("show");
+    choices.forEach((choice) => choice.classList.remove("selected"));
+    finale.classList.remove("show");
+    drawDust();
+  </script>
+</body>
+</html>
